@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Grotesk", monospace;
+
+  --color-primary: #b2220c;
+  --color-primary-container: #d53c24;
+  --color-secondary: #80552c;
+  --color-secondary-container: #fec391;
+  --color-tertiary: #22683d;
+  --color-tertiary-container: #3d8254;
+  --color-background: #fff9ed;
+  --color-surface: #f7eed2;
+  --color-surface-dim: #e2dabf;
+  
+  --shadow-pixel: 4px 4px 0px 0px #000000;
+  --shadow-pixel-sm: 2px 2px 0px 0px #000000;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-zinc-900 font-sans antialiased;
+    image-rendering: pixelated;
+  }
+}
+
+@layer components {
+  .pixel-border {
+    @apply border-4 border-black shadow-[4px_4px_0px_0px_#000000];
+  }
+  
+  .pixel-border-sm {
+    @apply border-2 border-black shadow-[2px_2px_0px_0px_#000000];
+  }
+
+  .active-press {
+    @apply transition-all duration-75 active:translate-x-1 active:translate-y-1 active:shadow-none;
+  }
+}
+
+/* Custom Clip Paths for the game aesthetic */
+.quiver-tab {
+  clip-path: polygon(0 0, 80% 0, 100% 100%, 0% 100%);
+}
+
+.canvas-bg {
+  background-color: #A3D2E2;
+}
+
+.grass-floor {
+  background-color: #71AA34;
+  image-rendering: auto;
+}
